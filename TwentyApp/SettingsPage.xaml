@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TwentyApp.SettingsPage"
+             Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16"
+                             HorizontalOptions="Center"
+                             WidthRequest="400">
+
+            <!-- Work duration -->
+            <Label Text="Work duration (minutes)" />
+            <Slider x:Name="WorkMinutesSlider"
+                    Minimum="5"
+                    Maximum="60"
+                    Value="20"
+                    ValueChanged="OnWorkMinutesChanged" />
+            <Label x:Name="WorkMinutesLabel"
+                   Text="20 min" />
+
+            <!-- Break duration -->
+            <Label Text="Break duration (seconds)"
+                   Margin="0,16,0,0" />
+            <Slider x:Name="BreakSecondsSlider"
+                    Minimum="5"
+                    Maximum="60"
+                    Value="20"
+                    ValueChanged="OnBreakSecondsChanged" />
+            <Label x:Name="BreakSecondsLabel"
+                   Text="20 sec" />
+
+            <!-- Work color -->
+            <Label Text="Work color"
+                   Margin="0,16,0,0" />
+            <HorizontalStackLayout Spacing="10">
+                <Button x:Name="WorkColorButton"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        CornerRadius="20"
+                        Clicked="OnWorkColorClicked" />
+            </HorizontalStackLayout>
+
+            <!-- Break color -->
+            <Label Text="Break color"
+                   Margin="0,16,0,0" />
+            <HorizontalStackLayout Spacing="10">
+                <Button x:Name="BreakColorButton"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        CornerRadius="20"
+                        Clicked="OnBreakColorClicked" />
+            </HorizontalStackLayout>
+
+            <!-- Actions -->
+            <HorizontalStackLayout Spacing="20"
+                                   Margin="0,24,0,0"
+                                   HorizontalOptions="Center">
+                <Button Text="Save"
+                        Clicked="OnSaveClicked" />
+                <Button Text="Reset to defaults"
+                        Clicked="OnResetClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

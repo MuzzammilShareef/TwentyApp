@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TwentyApp.MainPage"
+             x:Name="RootPage">
+
+    <Grid>
+        <!-- Main content -->
+        <VerticalStackLayout x:Name="MainLayout" 
+                             Spacing="25" 
+                             Padding="30,0" 
+                             VerticalOptions="Center">
+
+            <Label x:Name="PhaseLabel"
+                   Text="Work"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="TimeLabel"
+                   Text="20:00"
+                   FontSize="64"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="StatusLabel"
+                   Text="Working... next break in 20 minutes."
+                   FontSize="18"
+                   HorizontalOptions="Center" />
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Button x:Name="StartBtn"
+                        Text="TAKE BREAK"
+                        Clicked="OnStartBreakClicked" />
+
+                <Button x:Name="PauseBtn"
+                        Text="PAUSE"
+                        IsEnabled="True"
+                        Clicked="OnPauseClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Overlay notification (hidden by default) -->
+        <Frame x:Name="NotificationOverlay"
+               IsVisible="False"
+               BackgroundColor="#CC000000"
+               Padding="40"
+               CornerRadius="10"
+               HorizontalOptions="Center"
+               VerticalOptions="Center">
+            <VerticalStackLayout Spacing="20">
+                <Label x:Name="NotificationTitle"
+                       Text="20-20 rule"
+                       FontSize="28"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+                <Label x:Name="NotificationMessage"
+                       Text="Time for a 20-second break!"
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+                <Label x:Name="NotificationTimer"
+                       Text="Dismissing in 10s..."
+                       FontSize="14"
+                       TextColor="LightGray"
+                       HorizontalOptions="Center" />
+                <Button Text="OK"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        Clicked="OnNotificationOkClicked" />
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>
