@@ -4,97 +4,209 @@ namespace TwentyApp;
 
 public partial class SettingsPage : ContentPage
 {
+    private int _workMinutes = 20;
+    private int _breakSeconds = 20;
+    private bool _isUpdating = false;
+
     public SettingsPage()
     {
         InitializeComponent();
 
-        // Load existing values or defaults
-        var workMin = Preferences.Get("WorkMinutes", 20);
-        var breakSec = Preferences.Get("BreakSeconds", 20);
+        _workMinutes = Preferences.Get("WorkMinutes", 20);
+        _breakSeconds = Preferences.Get("BreakSeconds", 20);
         var workColorHex = Preferences.Get("WorkColor", "#228B22");
         var breakColorHex = Preferences.Get("BreakColor", "#DC143C");
 
-        WorkMinutesSlider.Value = workMin;
-        BreakSecondsSlider.Value = breakSec;
+        WorkMinutesEntry.Text = _workMinutes.ToString();
+        BreakSecondsEntry.Text = _breakSeconds.ToString();
 
-        WorkMinutesLabel.Text = $"{workMin} min";
-        BreakSecondsLabel.Text = $"{breakSec} sec";
+        WorkColorEntry.Text = workColorHex;
+        BreakColorEntry.Text = breakColorHex;
 
-        WorkColorButton.BackgroundColor = Color.FromArgb(workColorHex);
-        BreakColorButton.BackgroundColor = Color.FromArgb(breakColorHex);
+        try
+        {
+            WorkColorPreview.BackgroundColor = Color.FromArgb(workColorHex);
+            BreakColorPreview.BackgroundColor = Color.FromArgb(breakColorHex);
+        }
+        catch { }
     }
 
-    private void OnWorkMinutesChanged(object sender, ValueChangedEventArgs e)
+    private void OnWorkMinutesTextChanged(object sender, TextChangedEventArgs e)
     {
-        WorkMinutesLabel.Text = $"{(int)e.NewValue} min";
+        if (_isUpdating) return;
+
+        if (int.TryParse(e.NewTextValue, out int value))
+        {
+            if (value >= 1 && value <= 180)
+            {
+                _workMinutes = value;
+            }
+            else if (value > 180)
+            {
+                _isUpdating = true;
+                WorkMinutesEntry.Text = "180";
+                _workMinutes = 180;
+                _isUpdating = false;
+            }
+        }
     }
 
-    private void OnBreakSecondsChanged(object sender, ValueChangedEventArgs e)
+    private void OnBreakSecondsTextChanged(object sender, TextChangedEventArgs e)
     {
-        BreakSecondsLabel.Text = $"{(int)e.NewValue} sec";
+        if (_isUpdating) return;
+
+        if (int.TryParse(e.NewTextValue, out int value))
+        {
+            if (value >= 1 && value <= 300)
+            {
+                _breakSeconds = value;
+            }
+            else if (value > 300)
+            {
+                _isUpdating = true;
+                BreakSecondsEntry.Text = "300";
+                _breakSeconds = 300;
+                _isUpdating = false;
+            }
+        }
     }
 
-    private async void OnWorkColorClicked(object sender, EventArgs e)
+    private void OnWorkMinutesUpClicked(object sender, EventArgs e)
     {
-        var choice = await DisplayActionSheet(
-            "Select work color", "Cancel", null,
-            "Green", "Blue", "Gray");
-
-        if (choice == "Green")
-            WorkColorButton.BackgroundColor = Colors.ForestGreen;
-        else if (choice == "Blue")
-            WorkColorButton.BackgroundColor = Colors.SteelBlue;
-        else if (choice == "Gray")
-            WorkColorButton.BackgroundColor = Colors.DimGray;
+        if (_workMinutes < 180)
+        {
+            _workMinutes++;
+            _isUpdating = true;
+            WorkMinutesEntry.Text = _workMinutes.ToString();
+            _isUpdating = false;
+        }
     }
 
-    private async void OnBreakColorClicked(object sender, EventArgs e)
+    private void OnWorkMinutesDownClicked(object sender, EventArgs e)
     {
-        var choice = await DisplayActionSheet(
-            "Select break color", "Cancel", null,
-            "Red", "Orange", "Purple");
+        if (_workMinutes > 1)
+        {
+            _workMinutes--;
+            _isUpdating = true;
+            WorkMinutesEntry.Text = _workMinutes.ToString();
+            _isUpdating = false;
+        }
+    }
 
-        if (choice == "Red")
-            BreakColorButton.BackgroundColor = Colors.Crimson;
-        else if (choice == "Orange")
-            BreakColorButton.BackgroundColor = Colors.DarkOrange;
-        else if (choice == "Purple")
-            BreakColorButton.BackgroundColor = Colors.MediumPurple;
+    private void OnBreakSecondsUpClicked(object sender, EventArgs e)
+    {
+        if (_breakSeconds < 300)
+        {
+            _breakSeconds++;
+            _isUpdating = true;
+            BreakSecondsEntry.Text = _breakSeconds.ToString();
+            _isUpdating = false;
+        }
+    }
+
+    private void OnBreakSecondsDownClicked(object sender, EventArgs e)
+    {
+        if (_breakSeconds > 1)
+        {
+            _breakSeconds--;
+            _isUpdating = true;
+            BreakSecondsEntry.Text = _breakSeconds.ToString();
+            _isUpdating = false;
+        }
+    }
+
+    private void OnWorkColorTextChanged(object sender, TextChangedEventArgs e)
+    {
+        var text = WorkColorEntry.Text?.Trim();
+        if (!string.IsNullOrWhiteSpace(text) && text.StartsWith("#") && text.Length == 7)
+        {
+            try
+            {
+                WorkColorPreview.BackgroundColor = Color.FromArgb(text);
+            }
+            catch { }
+        }
+    }
+
+    private void OnBreakColorTextChanged(object sender, TextChangedEventArgs e)
+    {
+        var text = BreakColorEntry.Text?.Trim();
+        if (!string.IsNullOrWhiteSpace(text) && text.StartsWith("#") && text.Length == 7)
+        {
+            try
+            {
+                BreakColorPreview.BackgroundColor = Color.FromArgb(text);
+            }
+            catch { }
+        }
     }
 
     private async void OnSaveClicked(object sender, EventArgs e)
     {
-        var workMin = (int)WorkMinutesSlider.Value;
-        var breakSec = (int)BreakSecondsSlider.Value;
+        if (_workMinutes < 1)
+        {
+            await DisplayAlert("Error", "Work duration must be at least 1 minute.", "OK");
+            return;
+        }
 
-        var workColor = WorkColorButton.BackgroundColor.ToArgbHex();
-        var breakColor = BreakColorButton.BackgroundColor.ToArgbHex();
+        if (_breakSeconds < 1)
+        {
+            await DisplayAlert("Error", "Break duration must be at least 1 second.", "OK");
+            return;
+        }
 
-        Preferences.Set("WorkMinutes", workMin);
-        Preferences.Set("BreakSeconds", breakSec);
-        Preferences.Set("WorkColor", workColor);
-        Preferences.Set("BreakColor", breakColor);
+        var workColorHex = WorkColorEntry.Text?.Trim();
+        var breakColorHex = BreakColorEntry.Text?.Trim();
+
+        bool IsValidHex(string? hex) => !string.IsNullOrWhiteSpace(hex) && hex.StartsWith("#") && hex.Length == 7;
+
+        if (!IsValidHex(workColorHex) || !IsValidHex(breakColorHex))
+        {
+            await DisplayAlert("Error", "Colors must be in #RRGGBB format.", "OK");
+            return;
+        }
+
+        Preferences.Set("WorkMinutes", _workMinutes);
+        Preferences.Set("BreakSeconds", _breakSeconds);
+        Preferences.Set("WorkColor", workColorHex);
+        Preferences.Set("BreakColor", breakColorHex);
 
         await DisplayAlert("Saved", "Settings updated.", "OK");
 
-        // Optionally notify MainPage to reload (only if you add this later)
-        await Navigation.PopAsync();
+        var mainPageContent = Shell.Current.Items.OfType<TabBar>().FirstOrDefault()?.Items.FirstOrDefault()?.Items.FirstOrDefault();
+        if (mainPageContent?.Content is MainPage mainPage)
+        {
+            mainPage.ReloadFromSettings();
+        }
     }
 
     private async void OnResetClicked(object sender, EventArgs e)
     {
-        Preferences.Remove("WorkMinutes");
-        Preferences.Remove("BreakSeconds");
-        Preferences.Remove("WorkColor");
-        Preferences.Remove("BreakColor");
+        _workMinutes = 20;
+        _breakSeconds = 20;
 
-        WorkMinutesSlider.Value = 20;
-        BreakSecondsSlider.Value = 20;
-        WorkMinutesLabel.Text = "20 min";
-        BreakSecondsLabel.Text = "20 sec";
-        WorkColorButton.BackgroundColor = Color.FromArgb("#228B22");
-        BreakColorButton.BackgroundColor = Color.FromArgb("#DC143C");
+        _isUpdating = true;
+        WorkMinutesEntry.Text = "20";
+        BreakSecondsEntry.Text = "20";
+        _isUpdating = false;
 
-        await DisplayAlert("Reset", "Defaults restored (20/20 and default colors).", "OK");
+        WorkColorEntry.Text = "#228B22";
+        BreakColorEntry.Text = "#DC143C";
+
+        WorkColorPreview.BackgroundColor = Color.FromArgb("#228B22");
+        BreakColorPreview.BackgroundColor = Color.FromArgb("#DC143C");
+
+        Preferences.Set("WorkMinutes", 20);
+        Preferences.Set("BreakSeconds", 20);
+        Preferences.Set("WorkColor", "#228B22");
+        Preferences.Set("BreakColor", "#DC143C");
+
+        var mainPageContent = Shell.Current.Items.OfType<TabBar>().FirstOrDefault()?.Items.FirstOrDefault()?.Items.FirstOrDefault();
+        if (mainPageContent?.Content is MainPage mainPage)
+        {
+            mainPage.ReloadFromSettings();
+        }
+
+        await DisplayAlert("Reset", "Settings restored to defaults.", "OK");
     }
 }

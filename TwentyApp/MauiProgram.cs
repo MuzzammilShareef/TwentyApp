@@ -1,8 +1,5 @@
-﻿using H.NotifyIcon;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using Plugin.Maui.Audio;
-using CommunityToolkit.Maui;
-
 namespace TwentyApp;
 
 public static class MauiProgram
@@ -12,7 +9,6 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -22,9 +18,9 @@ public static class MauiProgram
         // Register audio service
         builder.Services.AddSingleton(AudioManager.Current);
 
-#if DEBUG
-        builder.Logging.AddDebug();
-#endif
+        #if DEBUG
+                builder.Logging.AddDebug();
+        #endif
 
         return builder.Build();
     }

@@ -2,66 +2,72 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TwentyApp.SettingsPage"
-             Title="Settings">
+             Title="Settings"
+             BackgroundColor="#121212">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20"
-                             Spacing="16"
-                             HorizontalOptions="Center"
-                             WidthRequest="400">
+        <VerticalStackLayout Padding="32" Spacing="28" HorizontalOptions="Center">
 
-            <!-- Work duration -->
-            <Label Text="Work duration (minutes)" />
-            <Slider x:Name="WorkMinutesSlider"
-                    Minimum="5"
-                    Maximum="60"
-                    Value="20"
-                    ValueChanged="OnWorkMinutesChanged" />
-            <Label x:Name="WorkMinutesLabel"
-                   Text="20 min" />
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Work duration (minutes)" FontSize="15" TextColor="#AAA" HorizontalOptions="Center" />
+                <Border Stroke="Transparent" BackgroundColor="#2D2D2D" WidthRequest="260" HeightRequest="160">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Grid RowDefinitions="50,60,50">
+                        <Button Grid.Row="0" Text="▲" FontSize="22" TextColor="#5BA3FF" BackgroundColor="Transparent" Clicked="OnWorkMinutesUpClicked" />
+                        <Entry Grid.Row="1" x:Name="WorkMinutesEntry" Text="20" FontSize="40" FontAttributes="Bold" TextColor="White" BackgroundColor="Transparent" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Keyboard="Numeric" MaxLength="3" CursorPosition="1" TextChanged="OnWorkMinutesTextChanged" />
+                        <Button Grid.Row="2" Text="▼" FontSize="22" TextColor="#5BA3FF" BackgroundColor="Transparent" Clicked="OnWorkMinutesDownClicked" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
 
-            <!-- Break duration -->
-            <Label Text="Break duration (seconds)"
-                   Margin="0,16,0,0" />
-            <Slider x:Name="BreakSecondsSlider"
-                    Minimum="5"
-                    Maximum="60"
-                    Value="20"
-                    ValueChanged="OnBreakSecondsChanged" />
-            <Label x:Name="BreakSecondsLabel"
-                   Text="20 sec" />
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Break duration (seconds)" FontSize="15" TextColor="#AAA" HorizontalOptions="Center" />
+                <Border Stroke="Transparent" BackgroundColor="#2D2D2D" WidthRequest="260" HeightRequest="160">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Grid RowDefinitions="50,60,50">
+                        <Button Grid.Row="0" Text="▲" FontSize="22" TextColor="#5BA3FF" BackgroundColor="Transparent" Clicked="OnBreakSecondsUpClicked" />
+                        <Entry Grid.Row="1" x:Name="BreakSecondsEntry" Text="20" FontSize="40" FontAttributes="Bold" TextColor="White" BackgroundColor="Transparent" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Keyboard="Numeric" MaxLength="3" CursorPosition="2" TextChanged="OnBreakSecondsTextChanged" />
+                        <Button Grid.Row="2" Text="▼" FontSize="22" TextColor="#5BA3FF" BackgroundColor="Transparent" Clicked="OnBreakSecondsDownClicked" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
 
-            <!-- Work color -->
-            <Label Text="Work color"
-                   Margin="0,16,0,0" />
-            <HorizontalStackLayout Spacing="10">
-                <Button x:Name="WorkColorButton"
-                        WidthRequest="40"
-                        HeightRequest="40"
-                        CornerRadius="20"
-                        Clicked="OnWorkColorClicked" />
-            </HorizontalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="24" Margin="0,8,0,0">
+                <VerticalStackLayout Grid.Column="0" Spacing="12">
+                    <Label Text="Work color" FontSize="15" TextColor="#AAA" HorizontalOptions="Center" />
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Border Stroke="#444" BackgroundColor="#2D2D2D" WidthRequest="120" HeightRequest="48">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="WorkColorEntry" Text="#228B22" TextColor="White" FontSize="14" BackgroundColor="Transparent" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" MaxLength="7" TextChanged="OnWorkColorTextChanged" />
+                        </Border>
+                        <Frame x:Name="WorkColorPreview" BackgroundColor="#228B22" WidthRequest="48" HeightRequest="48" CornerRadius="24" Padding="0" BorderColor="#444" HorizontalOptions="Center" HasShadow="False" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
 
-            <!-- Break color -->
-            <Label Text="Break color"
-                   Margin="0,16,0,0" />
-            <HorizontalStackLayout Spacing="10">
-                <Button x:Name="BreakColorButton"
-                        WidthRequest="40"
-                        HeightRequest="40"
-                        CornerRadius="20"
-                        Clicked="OnBreakColorClicked" />
-            </HorizontalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="12">
+                    <Label Text="Break color" FontSize="15" TextColor="#AAA" HorizontalOptions="Center" />
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Border Stroke="#444" BackgroundColor="#2D2D2D" WidthRequest="120" HeightRequest="48">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="BreakColorEntry" Text="#DC143C" TextColor="White" FontSize="14" BackgroundColor="Transparent" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" MaxLength="7" TextChanged="OnBreakColorTextChanged" />
+                        </Border>
+                        <Frame x:Name="BreakColorPreview" BackgroundColor="#DC143C" WidthRequest="48" HeightRequest="48" CornerRadius="24" Padding="0" BorderColor="#444" HorizontalOptions="Center" HasShadow="False" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
 
-            <!-- Actions -->
-            <HorizontalStackLayout Spacing="20"
-                                   Margin="0,24,0,0"
-                                   HorizontalOptions="Center">
-                <Button Text="Save"
-                        Clicked="OnSaveClicked" />
-                <Button Text="Reset to defaults"
-                        Clicked="OnResetClicked" />
-            </HorizontalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="0,20,0,0">
+                <Button Grid.Column="0" Text="Save" Clicked="OnSaveClicked" BackgroundColor="#5BA3FF" TextColor="White" WidthRequest="130" HeightRequest="48" FontSize="16" FontAttributes="Bold" CornerRadius="10"/>
+                <Button Grid.Column="1" Text="Reset" Clicked="OnResetClicked" BackgroundColor="Transparent" BorderColor="#555" BorderWidth="1" TextColor="#AAA" WidthRequest="130" HeightRequest="48" FontSize="16" CornerRadius="10"/>
+            </Grid>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
